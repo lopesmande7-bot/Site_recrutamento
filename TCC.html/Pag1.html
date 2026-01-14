@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<title>RecrutAngola </title>
+
+<style> 
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #bedaff, #ffffff);
+  font-family: "Poppins", sans-serif;
+}
+
+
+/* Navbar flutuante */
+.navbar {
+  position: fixed;
+  top: 20px; /* distância da parte de cima */
+  left: 50%;
+  transform: translateX(-50%);  /* centraliza horizontalmente */
+  width: 90%; /* largura da barra */
+  background-color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 17px;  /*  bordas arredondadas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Links */
+.navbar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #b4b4b4;
+}
+
+/* Botão Entrar */
+.btn-entrar {
+  background-color: #d9d9d9;
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/*  ao passar o cursor  */
+.btn-entrar:hover {
+  background-color: #bedaff;
+  transform: scale(1.05);
+}
+
+/* Seções */
+.hero {
+  text-align: left;
+  padding: 150px 20px; /* mais espaço para o texto */
+  background-image: url('img/Adicionar\ um\ título\ \(1\).png'); 
+  height: 700px;
+  background-size: cover;       /* faz a imagem cobrir toda a área */
+  background-position: center;  /* centraliza a imagem */
+  background-repeat: no-repeat; /* evita repetição */
+ 
+}
+
+.hero h1 {
+  font-size: 40px;
+  color: #000;
+  margin-bottom: 40px;
+}
+
+.hero p {
+  font-size: 30px;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.buttons a {
+  text-decoration: none;
+  background-color: #ffffff;
+  color: #000;
+  padding: 20px 25px;
+  border-radius: 15px;
+  margin: 0 10px;
+  transition: 0.3s;
+  left: 100%;
+}
+
+.buttons a:hover {
+  background-color: #d9d9d9;
+}
+
+/* Outras seções */
+.section {
+  text-align: left;
+  padding: 80px 20px;
+}
+
+.section h2 {
+  font-size: 40-px;
+  margin-bottom: 15px;
+  font-family: "League Spartan", sans-serif;  
+
+}
+
+.color1 { color: #000000; }   
+.color2 { color: #2563eb; }   
+.color3 { color: #000000; }   
+.color4 { color: #4f46e5; } 
+
+.section p {
+  font-size: 35px;
+  color: #333;
+  text-align: justify;
+  font-family: "League Spartan", sans-serif;
+}
+
+/* destaque IMPACTO */
+.section .destaque {
+  font-weight: 800;
+  font-size: 35px;
+  text-align: justify;
+  margin-bottom: 60px;
+  font-family: "League Spartan", sans-serif;
+  
+}
+
+/* AJUSTE DA IMAGEM */
+.container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px; /* espaçamento entre texto e imagem */
+}
+
+.container img {
+  width: 500px; /* reduz o tamanho da imagem */
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column; /* empilha no celular */
+    align-items: center;
+  }
+
+  .container img {
+    width: 80%;
+    margin-top: 20px;
+  }
+}
+
+/*  ANIMAÇÃO DA NAVBAR AO ROLAR */
+.navbar.hide {
+  transform: translate(-50%, -150%); /* Sobe e desaparece */
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.navbar.show {
+  transform: translate(-50%, 0); /* Volta à posição original */
+  opacity: 1;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+
+/* Seção Principal  */
+.secao-recursos {
+      background: #4f46e5;
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .secao-recursos h2 {
+      font-size: 50px;
+      margin-bottom: 10px;
+      font-family: "League Spartan", sans-serif; 
+    }
+
+    .secao-recursos p {
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .caixas-recursos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .caixa-recurso {
+      background: #fff;
+      color: #000;
+      width: 250px;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      text-align: left;
+      transition: transform 0.3s;
+      height: 175px;
+    }
+
+    .caixa-recurso:hover {
+      transform: translateY(-5px);
+    }s
+
+    .caixa-recurso h3 {
+      margin-top: 0;
+      font-size: 20px;
+      
+  
+    
+    }
+
+    .caixa-recurso p{
+      margin-top: 20px;
+    }
+
+
+    .botoes-cadastro {
+      margin-top: 40px;
+      
+    }
+
+    .botoes-cadastro button {
+      margin: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      color: #000000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+
+    
+      width: 300px;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 5px 10px 3px rgb(37, 35, 35);
+      
+    }
+
+    .botoes-cadastro button:hover {
+      background: #ffffff;
+      transform: translateY(-5px);
+      transition: transform 0.5s;
+    }
+
+    /* --- Rodapé --- */
+    footer {
+      background: #0D0D1A;
+      color: #fff;
+      padding: 40px 20px;
+    }
+
+    .caixa-rodape {
+      background: #4B32FF;
+      border-radius: 15px;
+      padding: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .caixa-rodape h3 {
+      margin: 0 0 10px;
+    }
+
+    .caixa-rodape p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .links-rodape {
+      display: flex;
+      gap: 30px;
+      font-weight: bold;
+    }
+
+    .links-rodape a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .links-rodape a:hover {
+      text-decoration: underline;
+    }
+
+    .redes-rodape {
+      display: flex;
+      gap: 15px;
+      font-size: 20px;
+    }
+
+    .redes-rodape a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .redes-rodape a:hover {
+      color: #ddd;
+    }
+
+    .secao-recursos h2 {
+      color: #000000;
+    }
+     
+    .secao-recursos p {
+      color: #000000;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+.navbar {
+  padding: 15px 20px;
+}
+
+.links {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  background: white;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  display: none;
+  border-radius: 0 0 17px 17px;
+}
+
+.links.active {
+  display: flex;
+}
+
+.btn-entrar {
+  display: none;
+}
+
+.menu-toggle {
+  display: block;
+}
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+   
+  
+
+  <!-- barra de navegação -->
+  <nav class="navbar show">
+  <div class="logo"> LOGO</div>
+
+  <div class="links">
+    <a href="#sobre"><b>SOBRE</b></a>
+    <a href="#impacto"><b>IMPACTO</b></a>
+    <a href="#equipa"><b>EQUIPA</b></a>
+  </div>
+
+  <a href="#" class="btn-entrar">ENTRAR</a>
+
+  <!-- BOTÃO MOBILE -->
+  <button class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</nav>
+
+
+  <!--  hero  -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        <span class="color1">CONECTAMOS</span><br>
+        <span class="color2">TALENTOS</span> <span class="color3">À</span><br>
+        <span class="color4">OPORTUNIDADES</span>
+      </h1>
+      
+      <p>A plataforma completa de <br>recrutamento que facilita o<br> processo de seleção,
+        conectando<br> candidatos qualificados com as <br>melhores empresas do mercado.</p>
+      <div class="buttons">
+        <a href="Pag2.html"> <i class="fa-solid fa-user"></i> SOU CANDIDATO</a>
+
+        <a href="EMPRESA/empresa1.html"> <i class="fa-sharp fa-solid fa-city"></i> SOU EMPRESA</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="section">
+    <h2>SOBRE</h2>
+    <p>Este projeto visa modernizar o processo<br> de recrutamento em Angola,<br> oferecendo uma plataforma web que aproxima<br> empresas e profissionais qualificados,<br> com recursos de cadastro, pesquisa <br>e interação simplificada.</p>
+  </section>
+
+  <!-- Impacto -->
+  <section id="impacto" class="section">
+    <h2>IMPACTO</h2>
+    <p class="destaque"> 
+      O desenvolvimento do RecrutAngola apresenta um impacto relevante no<br>
+contexto do mercado de trabalho angolano, ao introduzir uma solução<br>
+tecnológica que moderniza e otimiza os processos de recrutamento e seleção.
+</p>
+<div class="container">
+  
+    <p>A plataforma contribui para a redução<br> das barreiras de acesso ao emprego,<br>
+      sobretudo entre os jovens, ao mesmo<br> tempo em que facilita a identificação de<br>
+      talentos por parte das empresas. Ao<br> promover a digitalização do setor de<br>
+      recursos humanos, o projeto incentiva a<br> eficiência, a transparência e a<br>
+      inclusão profissional, reforçando o papel<br> da tecnologia como instrumento<br>
+      de desenvolvimento social e econômico<br> em Angola.</p> 
+   
+      <img src="img/906b6d42f2fec503b5a54c6abfae5a7a.jpg" alt="fila para entrevista"> 
+    </div>
+  </section>
+
+  <!-- Equipa -->
+  <section id="equipa" class="section">
+    <h2>EQUIPA</h2>
+    <p>A equipa responsável pelo desenvolvimento do RecrutAngola é composta por <br>estudantes da área de Informática, comprometidos em aplicar conhecimentos <br>teóricos e práticos na criação de soluções tecnológicas<br> inovadoras. O grupo atuou de forma colaborativa em todas as etapas do <br>projeto — desde o levantamento de requisitos até à implementação do<br> sistema — priorizando a qualidade, a funcionalidade e a relevância social da<br> plataforma. O trabalho em equipa permitiu integrar diferentes competências<br> técnicas e criativas, resultando em um produto final alinhado às necessidades<br> do mercado e aos objetivos académicos propostos.</p>
+  </section>
+
+
+   <!--FOOTER E BENEF  -->
+  <section class="secao-recursos">
+    <h2>Por que escolher o RecrutAngola?</h2>
+    <p>Nossa plataforma oferece ferramentas avançadas para tornar o processo de recrutamento mais eficiente e assertivo para ambas as partes.</p>
+
+    <div class="caixas-recursos">
+      <div class="caixa-recurso">
+        <h3> <i class="fa-solid fa-magnifying-glass fa-2xl" style="color: #2563eb;"></i> Busca Inteligente</h3>
+        <p>Sistema avançado de filtros e palavras-chave para encontrar o candidato ideal ou a vaga perfeita rapidamente.</p>
+      </div>
+
+      <div class="caixa-recurso">
+        <h3><i class="fa-solid fa-file fa-2xl" style="color: #16a34a;"></i>Perfil Completo</h3>
+        <p>Cadastro detalhado com upload de documentos, portfólio e todas as informações necessárias para uma avaliação completa.</p>
+      </div>
+
+      <div class="caixa-recurso">
+        <h3><i class="fa-sharp fa-solid fa-comments fa-2xl" style="color: #9333ea;"></i> Comunicação</h3>
+        <p>Sistema de mensagens integrado para facilitar o contato entre empresas e candidatos de forma rápida e eficiente.</p>
+      </div>
+
+      <div class="caixa-recurso">
+        <h3><i class="fa-solid fa-shield-halved fa-2xl" style="color: #dc2626;"></i>Segurança</h3>
+        <p>Seus dados estão protegidos com as melhores práticas de segurança e privacidade do mercado.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:50px;">Pronto para encontrar sua próxima oportunidade?</h2>
+    <p>Junte-se a milhares de profissionais e empresas que já confiam no RecruitPro.</p>
+
+    <div class="botoes-cadastro">
+    <a href="Pag2.html"><button>Cadastrar <br>como  Candidato</button></a>
+      <a href="EMPRESA/empresa1.html"><button>Cadastrar <br>como Empresa</button></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="caixa-rodape">
+      <div>
+        <h3>LOGO</h3>
+        <p>A plataforma que conecta talentos e oportunidades de forma inteligente e eficiente.</p>
+      </div>
+
+      <div class="links-rodape">
+        <a href="#sobre">SOBRE</a>
+        <a href="#impacto">IMPACTO</a>
+        <a href="#equipa">EQUIPA</a>
+      </div>
+
+      <div class="redes-rodape">
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let lastScrollY = window.scrollY;
+    const navbar = document.querySelector(".navbar");
+    let scrollTimeout;
+  
+    window.addEventListener("scroll", () => {
+      clearTimeout(scrollTimeout);
+  
+      if (window.scrollY > lastScrollY && window.scrollY > 100) {
+        // Rolando para baixo e passou dos 100px
+        navbar.classList.remove("show");
+        navbar.classList.add("hide");
+      } else {
+        // Rolando para cima
+        scrollTimeout = setTimeout(() => {
+          navbar.classList.remove("hide");
+          navbar.classList.add("show");
+        }, 150); // atraso de 150ms para um movimento mais natural
+      }
+  
+      lastScrollY = window.scrollY;
+    });
+
+    //abrir e fechar o menu
+  const menuToggle = document.querySelector(".menu-toggle");
+  const links = document.querySelector(".links");
+
+  menuToggle.addEventListener("click", () => {
+    links.classList.toggle("active");
+  });
+
+  
+  
+
+  </script>
+  
+</body>
+</html>

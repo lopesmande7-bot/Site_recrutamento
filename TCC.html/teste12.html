@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Dados Recebidos</title>
+<style>
+    body { font-family: Arial; margin: 30px; }
+    input {
+        width: 100%; padding: 10px; margin: 8px 0;
+        border-radius: 6px; border: 1px solid #ccc;
+        font-size: 15px; background: #f1f1f1;
+    }
+</style>
+</head>
+<body>
+
+<h2>Informações Recebidas Automaticamente</h2>
+
+<label>Nome:</label>
+<input type="text" id="autoNome" readonly>
+
+<label>Email:</label>
+<input type="text" id="autoEmail" readonly>
+
+<label>Idade:</label>
+<input type="text" id="autoIdade" readonly>
+
+<script>
+window.onload = function() {
+    document.getElementById("autoNome").value = localStorage.getItem("nome") || "";
+    document.getElementById("autoEmail").value = localStorage.getItem("email") || "";
+    document.getElementById("autoIdade").value = localStorage.getItem("idade") || "";
+}
+</script>
+
+</body>
+</html>

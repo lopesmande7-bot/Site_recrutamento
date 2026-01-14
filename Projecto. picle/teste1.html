@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços - Lucius</title>
+  <style>
+    body {
+      background-color: #1c1f26;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #1dd05d;
+      margin-bottom: 30px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 80%;
+      max-width: 900px;
+    }
+
+    .card {
+      position: relative;
+      background: #2b2f3b;
+      color: white;
+      padding: 25px;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Triângulo */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-left: 40px solid transparent;
+      border-bottom: 40px solid #1dd05d;
+      border-top-right-radius: 10px;
+    }
+
+    /* Ícone no triângulo */
+    .corner-icon {
+      position: absolute;
+      top: 5px;
+      right: 9px;
+      font-size: 18px;
+      color: white;
+      z-index: 2;
+    }
+
+    .card h3 {
+      margin: 15px 0 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #cfcfcf;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My <span style="color:#1dd05d;">Services</span></h1>
+
+  <div class="services">
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>Web Development</h3>
+      <p>Criação de sites modernos, responsivos e otimizados.</p>
+    </div>
+
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>UI/UX Design</h3>
+      <p>Interfaces elegantes e experiências intuitivas para usuários.</p>
+    </div>
+
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>Graphic Design</h3>
+      <p>Designs criativos para marcas, produtos e mídias sociais.</p>
+    </div>
+
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>SEO</h3>
+      <p>Otimização de sites para mecanismos de busca (Google, Bing).</p>
+    </div>
+
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>Video Editing</h3>
+      <p>Edição profissional de vídeos para redes sociais e publicidade.</p>
+    </div>
+
+    <div class="card">
+      <span class="corner-icon">➜</span>
+      <h3>Photography</h3>
+      <p>Fotografia criativa e edição para portfólios e eventos.</p>
+    </div>
+  </div>
+
+</body>
+</html>

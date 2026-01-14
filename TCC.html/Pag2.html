@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Cadastro de Candidato</title>
+</head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+  * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #bedaff, #ffffff);
+  color: #111827;
+  padding-top: 120px;
+}
+
+/* Navbar flutuante */
+.barra-navegacao {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  background-color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  margin-bottom: 20;
+}
+
+/* Links */
+.barra-navegacao a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+/* Logo */
+.logotipo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.botao-entrar {
+  background-color: #d9d9d9;
+  color: #000000;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-entrar:hover {
+  background-color: #bedaff;
+  transform: scale(1.05);
+}
+
+/* Container principal */
+.container-principal {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.9rem;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+/* Progresso */
+.container-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.barra-progresso {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progresso {
+  height: 6px;
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.etapa {
+  font-weight: 600;
+}
+
+/* Card de formulário */
+.cartao-formulario {
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: white;
+}
+
+.cartao-formulario h2 {
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.cartao-formulario .icone {
+  margin-right: 8px;
+}
+
+.cartao-formulario .descricao {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* Formulário */
+.grade-formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 25px;
+  margin-bottom: 20px;
+}
+
+.grupo-formulario label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+.grupo-formulario.largura-total {
+  grid-column: span 2;
+  margin-bottom: 20px;
+}
+
+/* Upload */
+.area-upload {
+  border: 2px dashed #d1d5db;
+  border-radius: 12px;
+  text-align: center;
+  padding: 25px;
+  cursor: pointer;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.area-upload:hover {
+  border-color: #2563eb;
+  background: #f0f6ff;
+}
+
+.area-upload.dragover {
+  border-color: #2563eb;
+  background: #e8f0ff;
+}
+
+.area-upload p {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.area-upload span {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* Botões */
+.grupo-botao {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  justify-content: space-between;
+}
+
+.grupo-botao a {
+  text-decoration: none;
+}
+
+.botao-principal {
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-principal a{
+  text-decoration: none;
+  color: white;
+}
+
+.botao-principal:hover {
+  background: #2563eb;
+}
+
+.botao-secundario {
+  background: white;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-secundario a{
+  text-decoration: none;
+  color: black;
+}
+
+.botao-secundario:hover {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+</style>
+
+<body>
+ <!-- barra de navegação -->
+ <nav class="barra-navegacao">
+  <div class="logotipo">LOGO</div>
+  <a href="#" class="botao-entrar">ENTRAR</a>
+</nav>
+
+<main class="container-principal">
+  <h1>Cadastro de Candidato</h1>
+  <p class="subtitulo">Preencha seus dados para encontrar as melhores oportunidades</p>
+
+  <div class="container-progresso">
+    <span>Progresso</span>
+    <div class="barra-progresso">
+      <div class="progresso" style="width: 25%;"></div>
+    </div>
+    <span class="etapa">1/4</span>
+  </div>
+
+  <section class="cartao-formulario">
+    <h2><i class="icone"><i class="fa-solid fa-user"></i></i> Dados Pessoais</h2>
+    <p class="descricao">Informe seus dados pessoais básicos</p>
+
+    <form id="formularioDados">
+      <div class="grade-formulario">
+        <div class="grupo-formulario">
+          <label for="area-nome">Nome Completo *</label>
+          <input required type="text"  id="area-nome" placeholder="Seu nome completo">
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="area-nascimento">Data de Nascimento *</label>
+          <input required type="date" id="area-nascimento">
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="area-nacionalidade">Nacionalidade *</label>
+          <input required type="text" id="area-nacionalidade" placeholder="Ex.: Angolana">
+        </div>
+
+        <div class="grupo-formulario">
+          <label>Sexo *</label>
+          <select id="sexo" >
+            <option selected disabled value="" >Selecione</option>
+            <option value="Masculino"> Masculino</option>
+            <option value="Feminino"> Feminino</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grupo-formulario largura-total">
+        <label>Documento de Identificação (B.I / Passaporte) *</label>
+        <div class="area-upload" id="areaDocumento">
+          <p>Clique para selecionar ou arraste seu documento aqui</p>
+          <span>Formatos aceitos: PDF, JPG, PNG</span>
+          <input required type="file" id="entradaDocumento" accept=".pdf,.jpg,.png" hidden>
+        </div>
+      </div>
+
+      <div class="grade-formulario">
+        <div class="grupo-formulario">
+          <label>Província *</label>
+          <select id="provincia" >
+            <option selected disabled value="">Selecione</option>
+            <option>Bengo</option>
+            <option>Benguela</option>
+            <option>Bié</option>
+            <option>Cabinda</option>
+            <option>Cuando-Cubango</option>
+            <option>Cuanza Norte</option>
+            <option>Cuanza Sul</option>
+            <option>Cunene</option>
+            <option>Huambo</option>
+            <option>Huíla</option>
+            <option>Luanda</option>
+            <option>Lunda Norte</option>
+            <option>Lunda Sul</option>
+            <option>Malanje</option>
+            <option>Moxico</option>
+            <option>Namibe</option>
+            <option>Uíge</option>
+            <option>Zaire</option>
+          </select>
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="area-municipio">Município</label>
+          <input type="text" id="area-municipio" placeholder="Digite o município" />
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="area-telefone">Telefone / WhatsApp *</label>
+          <input required type="tel"  id="area-telefone"  placeholder="+244 912 345 678"  />
+        </div>
+
+        <div class="grupo-formulario">
+          <label for="are-email">E-mail *</label>
+          <input required type="email"  id="are-email" placeholder="seu@gmail.com"  />
+        </div>
+      </div>
+
+      <div class="grupo-botao">
+        <button class="botao-secundario" type="button" disabled ><a href="Pag1.html">Anterior</a></button>
+        <button class="botao-principal" type="submit"> <a href="Pag3.html">Próximo</a> </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+// JavaScript (script.js)
+
+function configurarAreaUpload(idArea, idEntrada) {
+  const area = document.getElementById(idArea);
+  const entrada = document.getElementById(idEntrada);
+
+  area.addEventListener("click", () => entrada.click());
+
+  area.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    area.classList.add("dragover");
+  });
+
+  area.addEventListener("dragleave", () => area.classList.remove("dragover"));
+
+  area.addEventListener("drop", (e) => {
+    e.preventDefault();
+    area.classList.remove("dragover");
+    const arquivo = e.dataTransfer.files[0];
+    if (arquivo) area.querySelector("p").innerHTML = `<strong>${arquivo.name} carregado </strong>`;
+  });
+
+  entrada.addEventListener("change", () => {
+    const arquivo = entrada.files[0];
+    if (arquivo) area.querySelector("p").innerHTML = `<strong>${arquivo.name} carregado </strong>`;
+  });
+}
+
+configurarAreaUpload("areaDocumento", "entradaDocumento");
+
+const formulario = document.getElementById("formularioDados");
+
+
+
+  
+
+</script>
+
+</body>
+</html>

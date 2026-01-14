@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Cadastro de Candidato</title>
+</head>
+
+<style>
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #bedaff, #ffffff);
+    color: #111827;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+  }
+
+  /* Navbar flutuante */
+.navbar {
+  position: fixed;
+  top: 20px; /* distância da parte de cima */
+  left: 50%;
+  transform: translateX(-50%);  /* centraliza horizontalmente */
+  width: 90%; /* largura da barra */
+  background-color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 17px;  /*  bordas arredondadas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  margin-bottom: 20;
+}
+
+/* Links */
+.navbar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+
+.botao-entrar {
+  background-color: #d9d9d9;
+  color: #000000;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  }
+
+.botao-entrar:hover {
+    background-color: #bedaff;
+  transform: scale(1.05);
+  }
+
+h1{
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+p{
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.caixa-princpal h1{
+    margin-top: 80px;
+}
+
+/* Progresso */
+.container-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 25px;
+}
+
+.barra-progresso {
+  flex: 1;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progresso {
+  height: 6px;
+  background-color: #2563eb;
+  border-radius: 6px;
+}
+
+.etapa {
+  font-weight: 600;
+}
+
+
+/* ===== caixa ===== */
+
+.caixa{
+    background: #fff;
+    width: 500px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 40px;
+    
+    height: 230px;
+    align-items: center;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+    margin-top: 05px;
+}
+
+.caixa p{
+     display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.0em;
+    margin-bottom: 5px;
+
+}
+
+/*CAMPO*/
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px ;
+    font-size: 14px;
+    
+}
+
+input:focus, select:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+button {
+    padding: 10px 16px;
+    background-color: #0d0f1f;
+    color: #fff;
+    border: none;
+    border-radius:  6px 6px;
+    cursor: pointer;
+}
+
+.botoes{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+  }
+
+  .anterior{
+    background: #f2f2f2;
+    color: black;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+.anterior:hover{
+border: 1px solid #2563eb;
+}
+
+.anterior a{
+text-decoration: none;
+color: #0b0b2d;
+}
+
+  .finalizar{
+    background: #0b0b2d;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+    
+.finalizar:hover{
+ background-color:  #2563eb;
+}
+
+  .finalizar a{
+text-decoration: none;
+color: #ffffff;
+}
+
+</style>
+
+<body>
+
+    <!-- barra de navegação -->
+ <nav class="navbar">
+  <div class="logo">LOGO</div>
+  <a href="#" class="botao-entrar">ENTRAR</a>
+</nav>
+
+<main class="caixa-princpal">
+    <h1>Cadastro de Candidato</h1>
+    <p>Preencha seus dados para encontrar as melhores oportunidades</p>
+
+    <div class="container-progresso">
+      <span>Progresso</span>
+      <div class="barra-progresso">
+        <div class="progresso" style="width: 100%;"></div>
+      </div>
+      <span class="etapa">4/4</span>
+    </div>
+  
+
+    <form class="caixa">
+        <h2><i class="fa-solid fa-magnifying-glass fa-xl"></i> Palavras-Chaves</h2>
+        <p>Adicione Palavras-Chaves para facilitar a sua busca</p>
+
+        
+        <label>Palavras-chave / Habilidades</label>
+        <div class="campo">
+        <input type="text" placeholder="EX.: Marketing Digital, Excel, Banco de Dados">
+         <button>Adicionar</button>
+        </div>
+        
+
+        <div class="botoes">
+          <button class="anterior" type="button"><a href="Pag4.html">Anterior</a></button>
+          <button class="finalizar" type="button"><a href="gvh.html">Finalizar Cadastro</a></button>
+      </div>
+    </form>
+</main>
+
+</body>
+</html>

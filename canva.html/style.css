@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+
+  body {
+    background: url("c:\Users\HP PRO BOOK\Downloads\Adicionar um título.png") no-repeat center center fixed;
+    background-size: cover;
+    font-family: "Poppins", sans-serif;
+    color: #222;
+    margin: 0;
+    padding: 0;
+  }
+  
+  
+  /* Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  
+  .navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .btn-entrar {
+    background: #007BFF;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 5px;
+  }
+  
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #007BFF, #00B4D8);
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+  
+  .buttons .btn {
+    display: inline-block;
+    background: white;
+    color: #007BFF;
+    padding: 12px 24px;
+    border-radius: 8px;
+    margin: 10px;
+    font-weight: bold;
+  }
+  
+  /* Seções */
+  .section {
+    padding: 80px 15%;
+    text-align: center;
+  }
+  
+  .section h2 {
+    font-size: 2.2rem;
+    color: #007BFF;
+    margin-bottom: 20px;
+  }
+  
+  .section p {
+    font-size: 1.1rem;
+    color: #444;
+  }
+  
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+  }
+  
+  .card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .card h3 {
+    color: #007BFF;
+    margin-bottom: 10px;
+  }
+  
+  /* CTA */
+  .cta {
+    margin-top: 50px;
+  }
+  
+  .cta .buttons .btn {
+    background: #007BFF;
+    color: #fff;
+  }
+  
+  footer {
+    background: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+  }
+  

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidatos Cadastrados</title>
+  <style>
+    body{font-family:Arial;background:#f5f5f5;margin:0;padding:20px;}
+    header{display:flex;justify-content:space-between;align-items:center;}
+    .search-box input{padding:8px;border-radius:4px;border:1px solid #aaa;}
+    .filter select{padding:8px;border-radius:4px;border:1px solid #aaa;}
+    .list-card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 0 10px #0001;margin-top:20px;}
+    .candidate{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;}
+    .candidate:last-child{border:none;}
+    a.btn{background:#007bff;color:#fff;padding:6px 10px;text-decoration:none;border-radius:4px;}
+  </style>
+</head>
+<body>
+<header>
+  <h2>Candidatos Cadastrados</h2>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar por nome...">
+  </div>
+  <div class="filter">
+    <select id="areaFilter">
+      <option value="">Todas as Áreas</option>
+      <option>Informática</option>
+      <option>Desenho e Projeção</option>
+      <option>Eletrônica</option>
+      <option>Mecânica</option>
+    </select>
+  </div>
+</header>
+
+<div class="list-card" id="candidateList"></div>
+
+<script>
+  const candidatos = [
+    {nome:"João Pedro", area:"Informática", cv:"#"},
+    {nome:"Ana Maria", area:"Mecânica", cv:"#"},
+    {nome:"Carlos André", area:"Eletrônica", cv:"#"},
+    {nome:"Mariana Silva", area:"Desenho e Projeção", cv:"#"}
+  ];
+
+  function renderLista(){
+    const nome = document.getElementById("searchInput").value.toLowerCase();
+    const areaFiltro = document.getElementById("areaFilter").value;
+    const div = document.getElementById("candidateList");
+
+    div.innerHTML = "";
+
+    candidatos.filter(c => 
+      c.nome.toLowerCase().includes(nome) && 
+      (areaFiltro === "" || c.area === areaFiltro)
+    ).forEach(c => {
+      div.innerHTML += `
+        <div class="candidate">
+          <strong>${c.nome}</strong> - ${c.area}
+          <a class="btn" href="${c.cv}" target="_blank">Abrir CV</a>
+        </div>`;
+    });
+  }
+
+  document.getElementById("searchInput").addEventListener("keyup", renderLista);
+  document.getElementById("areaFilter").addEventListener("change", renderLista);
+
+  renderLista();
+</script>
+</body>
+</html>

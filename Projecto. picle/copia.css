@@ -1,0 +1,110 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #bedaff, #ffffff);
+    font-family: sans-serif;
+    padding-top: 120px;
+}
+
+.navbar{
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background-color: #ffffff;
+    backdrop-filter: blur(12px);
+    border-radius: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 80px;
+    box-shadow: 0 8px 20px rgba(0, 0,0, 0.2);
+    z-index: 1000;
+}
+
+.logo{
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+}
+
+.navbar a{
+    text-decoration: none;
+    color: #000000;
+    font-weight: 500px;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover  {
+    color: #b4b4b4;
+}
+
+.btn-entrar{
+    background-color: #d9d9d9;
+    color: #ffffff;
+    border: none;border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/*Estilização das seccões*/
+
+.hero{
+    align-items: center;
+    padding: 40px 100px;
+    display: flex; /*Para deixa os textos e imagem lado a lado*/
+    gap: 40px;     /*Distancia do texto e imagem*/
+}
+.hero h1{
+    font-size: 40px;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+.hero p{
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.buttons a{
+    text-decoration: none;
+    background-color: white;
+    color: black;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin: 0 10px;
+    transition: 0.3s;
+    box-shadow: 10px 10px 10px;
+    font-weight: 700;
+}
+.buttons a:hover{
+    background-color: #d9d9d9;
+}
+
+.active{
+    color: royalblue;
+}
+
+.home-img {
+  flex: 1; /* ocupa metade do espaço */
+  display: flex;
+  justify-content: center;
+  
+}
+
+.home-img img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+  box-shadow: 10px 10px 10px;
+}

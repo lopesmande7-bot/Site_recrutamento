@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <title>Painel do Candidato</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6f7f9;
+      margin: 0;
+      padding-top: 100px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      background-color: #ffffff;
+      border-radius: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .botao-entrar {
+      background-color: #d9d9d9;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+    .botao-entrar:hover { background: #bedaff; transform: scale(1.05); }
+
+    .painel { margin: 0 25px; }
+
+    .titulo-painel {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+
+    .abas {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .aba {
+      background: #e9edf4;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .aba.ativa { background: #0f172a; color: white; }
+
+    .caixa {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      line-height: 1.8;
+    }
+    .info div { width: 48%; }
+
+    .etiqueta {
+      background-color: #e9edf4;
+      padding: 6px 15px;
+      border-radius: 15px;
+      margin: 5px;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo">LOGO</div>
+  <a class="botao-entrar">ENTRAR</a>
+</nav>
+
+<div class="painel">
+  <h1 class="titulo-painel">Painel do Candidato</h1>
+  <p class="subtitulo">Gerencie seu perfil e acompanhe suas oportunidades</p>
+
+  <!-- ABAS -->
+  <div class="abas">
+    <div class="aba ativa"><i class="fa-solid fa-user"></i> Meu Perfil</div>
+    <div class="aba"><i class="fa-solid fa-comment"></i> Mensagens (0)</div>
+    <div class="aba"><i class="fa-solid fa-file"></i> Documentos</div>
+  </div>
+
+  <!-- DADOS PESSOAIS -->
+  <div class="caixa">
+    <h2 class="titulo-seccao"><i class="fa-solid fa-user fa-xl"></i> Dados Pessoais</h2>
+
+    <div class="info">
+      <div>
+        <strong>Nome</strong><br>
+        <input type="text" id="autoNome" readonly>
+        <span class="info-nome"></span>
+      </div>
+
+      <div>
+        <strong>Data de Nascimento</strong><br>
+        <input type="text" id="autoNascimento" readonly>
+        <span class="info-nascimento"></span>
+      </div>
+
+      <div>
+        <strong>Nacionalidade</strong><br>
+        <input type="text" id="autoNacionalidade" readonly>
+        <span class="info-nacionalidade"></span>
+      </div>
+
+      <div>
+        <strong>Sexo</strong><br>
+        <input type="text" id="autoSexo" readonly>
+        <span class="info-sexo"></span>
+      </div>
+
+      <div>
+        <strong><i class="fa-solid fa-envelope fa-xl"></i></strong><br>
+        <span class="info-email"></span>
+      </div>
+
+      <div>
+        <strong><i class="fa-solid fa-phone fa-xl"></i></strong><br>
+        <span class="info-telefone"></span>
+      </div>
+
+      <div style="width:100%;">
+        <strong><i class="fa-solid fa-location-dot fa-xl"></i></strong><br>
+        <span class="info-endereco"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREFERÊNCIAS PROFISSIONAIS -->
+  <div class="caixa">
+    <h2 class="titulo-seccao"><i class="fa-solid fa-briefcase fa-xl"></i> Preferências Profissionais</h2>
+
+    <div class="info">
+      <div>
+        <strong>Cargo Pretendido</strong><br>
+        <span class="info-cargo"></span>
+      </div>
+
+      <div>
+        <strong>Data de Disponibilidade</strong><br>
+        <span class="info-disponibilidade"></span>
+      </div>
+
+      <div>
+        <strong>Tipo de Contrato</strong><br>
+        <span class="etiqueta pequena info-contrato"></span>
+      </div>
+    </div>
+
+    <br>
+
+    <strong>Áreas de Interesse</strong><br>
+    <div class="lista-areas"></div>
+
+    <br><br>
+
+    <strong>Palavras-chave / Habilidades</strong><br>
+    <div class="lista-habilidades"></div>
+  </div>
+
+</div>
+
+
+<script>
+window.onload = function() {
+    document.getElementById("autoNome").value = localStorage.getItem("nome") || "";
+
+    document.getElementById("autoNacionalidade").value = localStorage.getItem("nacionalidade") || "";
+
+    document.getElementById("autoNascimento").value = localStorage.getItem("nascimento") || "";
+
+    document.getElementById("autoSexo").value = localStorage.getItem("sexo") || "";
+}
+</script>
+
+
+
+</body>
+</html>

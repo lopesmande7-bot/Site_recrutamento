@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Cadastro de Candidato</title>
+<style>* { margin: 0; padding: 0; box-sizing: border-box; }
+
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #bedaff, #ffffff);
+    color: #111827;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+
+  }
+
+  
+/* Navbar flutuante */
+.navbar {
+  position: fixed;
+  top: 20px; /* distância da parte de cima */
+  left: 50%;
+  transform: translateX(-50%);  /* centraliza horizontalmente */
+  width: 90%; /* largura da barra */
+  background-color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 17px;  /*  bordas arredondadas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  margin-bottom: 20;
+}
+
+/* Links */
+.navbar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+
+  .botao-entrar {
+  background-color: #d9d9d9;
+  color: #000000;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  }
+
+  .botao-entrar:hover {
+    background-color: #bedaff;
+  transform: scale(1.05);
+  }
+
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+    font-family:"League Spartan", sans-serif; 
+  }
+
+  p {
+    font-size: 17px;
+    color: #555;
+    text-align: center;
+    
+  }
+  /* Progresso */
+.container-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  color: #374151;
+  width: 770px;
+  margin-left: 09%;
+  
+}
+
+.barra-progresso {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progresso {
+  height: 6px;
+  background: #2563eb;
+  border-radius: 6px;
+}
+
+.etapa {
+  font-weight: 600;
+}
+
+  /* ===== FORMULÁRIO ===== */
+
+  .caixa{
+    background: #fff;
+    width: 80%;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-top: 40px;
+    margin-left: 100px;
+    height: 520px;
+    align-items: center;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+  }
+
+  .caixa p{
+     display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.0em;
+    margin-bottom: 5px;
+     
+
+  }
+
+  .caixa-interesse{
+    border: 1px solid #b4b4b4;
+    border-radius: 10px;
+    padding: 10px;
+    height: 140px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+
+  .linha{
+    display: flex;
+    justify-content: space-between;
+  }
+
+  label{
+    font-size: 0.95em;
+  
+  }
+
+  input[type="text"], select{
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b4b4b4;
+    border-radius: 6px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+  }
+
+input:focus, select:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+  .botoes{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  button{
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .anterior{
+  background: white;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  }
+  .anterior a{
+    text-decoration: none;
+    color: black;
+  }
+.anterior:hover{
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+  .proximo {
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  }
+
+  .proximo a{
+    text-decoration: none;
+    color:white ;
+  }
+
+  .proximo:hover{
+    background-color: #2563eb;
+  }
+
+  
+  
+  .caixa-princpal h1{
+    margin-top: 80px;
+  }
+  
+  </style>
+</head>
+
+<body>
+
+ <!-- barra de navegação -->
+ <nav class="navbar">
+  <div class="logo">LOGO</div>
+  <a href="#" class="botao-entrar">ENTRAR</a>
+</nav>
+
+  <main class="caixa-princpal">
+    <h1>Cadastro de Candidato</h1>
+    <p>Preencha seus dados para encontrar as melhores oportunidades</p>
+
+    <div class="container-progresso">
+    <span>Progresso</span>
+    <div class="barra-progresso">
+      <div class="progresso" style="width: 50%;"></div>
+    </div>
+    <span class="etapa">2/4</span>
+  </div>
+    <form class="caixa">
+      <h2><i class="fa-solid fa-briefcase fa-lg"></i> Preferências Profissionais</h2>
+      <p>Conte-nos sobre suas preferências profissionais</p>
+
+      <b>Áreas de Interesse *</b><br>
+      <small>Selecione uma ou mais áreas de seu interesse</small>
+
+      <div class="caixa-interesse">
+        <div class="linha">
+          <label><input type="checkbox"> Tecnologia da Informação</label>
+          <label><input type="checkbox"> Desenvolvimento Web</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Desenvolvimento Mobile</label>
+          <label><input type="checkbox"> Design Gráfico</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> UX/UI Design</label>
+          <label><input type="checkbox"> Marketing Digital</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Vendas</label>
+          <label><input type="checkbox"> Administrativo</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox">Recursos Humanos</label>
+          <label><input type="checkbox"> Financeiro</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Engenharia</label>
+          <label><input type="checkbox"> Saúde</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Educação</label>
+          <label><input type="checkbox"> Comunicação</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Jurídico</label>
+          <label><input type="checkbox"> Logística</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Produção</label>
+          <label><input type="checkbox"> Qualidade</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Segurança do Trabalho</label>
+          <label><input type="checkbox"> Outro</label>
+        </div>
+      </div>
+
+      <label><b>Cargo Pretendido *</b></label>
+      <input  type="text" placeholder="Ex: Programador Web" required>
+
+      <div class="linha">
+        <div style="width:48%">
+          <label><b>Tipo de Contrato Desejado *</b></label>
+          <select >
+            <option selected disabled >Selecione o tipo de contrato</option>
+            <option value="Efetivo">Efetivo</option>
+            <option value="Temporário">Temporário</option>
+            <option value="Freelancer(Trabalho Independente)">Freelancer(Trabalho Independente)</option>
+            <option value="Estagiário">Estagiário</option>
+            <option value="Part-time(Meio-período)">Part-time(Meio-período)</option>
+            <option value="Prestador de serviços">Prestador de serviços</option>
+            <option value="Voluntário">Voluntário</option>
+          </select>
+        </div>
+
+        <div style="width:48%">
+          <label><b>Disponibilidade *</b></label>
+          <select required>
+            <option selected disabled>Selecione sua disponibilidade</option>
+            <option value="Imediata">Imediata</option>
+            <option value="Aviso prévio de 15 dias">Aviso prévio de 15 dias</option>
+            <option value="Aviso prévio de 30 dias">Aviso prévio de 30 dias</option>
+            <option value="Aviso prévio de 60 dias">Aviso prévio de 60 dias</option>
+            <option value="Disponível para Estágio">Disponível para Estágio</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button class="anterior"> <a href="Pag2.html">Anterior</button></a>
+        <button class="proximo"><a href="Pag4.html">Próximo</a></button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
+
+<script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// --- PAGINA 2: Preferências Profissionais ---
+
+// Função para validar e salvar dados
+document.querySelector(".caixa").addEventListener("submit", function (event) {
+    event.preventDefault(); // impede envio padrão
+
+    // --- PEGAR DADOS SELECIONADOS ---
+    
+    const checkboxes = document.querySelectorAll(".caixa-interesse input[type='checkbox']");
+    const areasSelecionadas = [];
+
+    checkboxes.forEach(cb => {
+        if (cb.checked) areasSelecionadas.push(cb.parentElement.textContent.trim());
+    });
+
+    const cargo = document.querySelector("input[placeholder='Ex: Programador Web']").value.trim();
+    const contrato = document.querySelector("select:nth-of-type(1)").value;
+    const disponibilidade = document.querySelector("select:nth-of-type(2)").value;
+
+    // --- VALIDAÇÕES ---
+    if (areasSelecionadas.length === 0) {
+        alert("Selecione pelo menos uma área de interesse.");
+        return;
+    }
+
+    if (cargo === "") {
+        alert("Preencha o campo: Cargo Pretendido.");
+        return;
+    }
+
+    if (contrato === "Selecione o tipo de contrato") {
+        alert("Selecione o tipo de contrato desejado.");
+        return;
+    }
+
+    if (disponibilidade === "Selecione sua disponibilidade") {
+        alert("Selecione sua disponibilidade.");
+        return;
+    }
+
+    // --- SALVAR NO LOCALSTORAGE ---
+    localStorage.setItem("areas_interesse", JSON.stringify(areasSelecionadas));
+    localStorage.setItem("cargo", cargo);
+    localStorage.setItem("tipo_contrato", contrato);
+    localStorage.setItem("disponibilidade", disponibilidade);
+
+    // --- IR PARA A PRÓXIMA PÁGINA ---
+    window.location.href = "Pag4.html";
+});
+
+
+
+
+
+
+
+</script>

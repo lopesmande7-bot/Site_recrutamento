@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<title>Cadastro de Empresa</title>
+
+<!-- Importando a fonte Inter do Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Inter', sans-serif;
+    }
+
+    
+
+    /* Fundo geral da página */
+    body{
+        background:#f5f6f8;
+        padding:40px 20px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    /* Cabeçario */
+    .header{
+        width:100%;
+        max-width:900px;
+        display:flex;
+        justify-content:space-between;
+        padding:20px;
+        background:#fff;
+        border-radius:15px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        margin-bottom:30px;
+    }
+
+    /* Botão Entrar */
+    .header button{
+        background:#eee;
+        border:none;
+        padding:10px 25px;
+        border-radius:10px;
+        font-weight:600;
+        cursor:pointer;
+    }
+
+    /* Título principal da página */
+    .title{
+        text-align:center;
+    }
+
+    /* Container da barra de progresso */
+    .progress-container{
+        width:100%;
+        max-width:900px;
+        margin:20px auto;
+    }
+
+    .progress-bar-bg{
+        width:100%;
+        height:10px;
+        background:#ddd;
+        border-radius:10px;
+    }
+
+    /* Barra verde indicando o progresso */
+    .progress-bar{
+        width:50%; 
+        height:10px;
+        background:#34a853;
+        border-radius:10px;
+    }
+
+    /* Caixa branca contendo o formulário principal */
+    .card{
+        width:100%;
+        max-width:900px;
+        background:#fff;
+        padding:35px;
+        border-radius:20px;
+        box-shadow:0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Título da seção */
+    h2{
+        display:flex;
+        gap:10px;
+        align-items:center;
+        font-size:28px;
+        margin-bottom:5px;
+    }
+
+    .subtitle{
+        color:#aaa;
+        margin-bottom:20px;
+    }
+
+    .form-group{
+        margin-bottom:20px;
+    }
+
+    /* Linha de inputs lado a lado */
+    .form-row{
+        display:flex;
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    label{
+        font-size:14px;
+        font-weight:600;
+    }
+
+    /* Estilo dos inputs */
+    input{
+        width:100%;
+        padding:12px;
+        margin-top:5px;
+        border:1px solid #d9d9d9;
+        border-radius:10px;
+        font-size:15px;
+    }
+
+    /* botões Anterior / Próximo */
+    .buttons{
+        display:flex;
+        justify-content:space-between;
+        margin-top:30px;
+    }
+
+    .btn{
+        padding:12px 30px;
+        border-radius:10px;
+        border:none;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+/* Botão Anterior */
+.btn-secondary {
+  background: white;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+}
+.btn-secondary a{
+    text-decoration: none;
+    color: #0f172a;
+}
+
+ .btn-secondary:hover {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+
+
+/* Botão Proximo */
+.btn-primary {
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 34px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 567px;
+}
+
+.btn-primary a{
+    text-decoration: none;
+    color: #ffffff;
+}
+.btn-primary:hover {
+  background: #2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cabeçario -->
+<div class="header">
+    <h1>LOGO</h1>
+    <button>ENTRAR</button>
+</div>
+
+<!-- Título da página -->
+<div class="title">
+    <h1>Cadastro de Empresa</h1>
+    <p>Registre sua empresa para encontrar os melhores talentos</p>
+</div>
+
+<!-- Barra de progresso -->
+<div class="progress-container">
+    <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+        <span>Progresso</span>
+        <span>2/4</span>
+    </div>
+    <div class="progress-bar-bg">
+        <div class="progress-bar"></div>
+    </div>
+</div>
+
+<!-- Formulário principal -->
+<div class="card">
+
+    <h2> <i class="fa-solid fa-location-dot"></i>Endereço e Contato</h2>
+    <p class="subtitle">Dados de localização e contacto</p>
+
+    <!-- Endereço completo -->
+    <div class="form-group">
+        <label>Endereço Completo</label>
+
+        <div class="form-row">
+            <div style="flex:1;">
+                <label>Rua *</label>
+                <input type="text" placeholder="Rua, número">
+            </div>
+
+            <div style="flex:1;">
+                <label>Bairro</label>
+                <input type="text">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cidade, Estado, País, Código Postal -->
+    <div class="form-row">
+        <div style="flex:1;">
+            <label>Cidade*</label>
+            <input type="text" required>
+        </div>
+
+        <div style="flex:1;">
+            <label>Província/Estado*</label>
+            <input type="text" required>
+        </div>
+
+        <div style="flex:1;">
+            <label>País*</label>
+            <input type="text" placeholder="Angola" required>
+        </div>
+
+        <div style="flex:1;">
+            <label>Código Postal</label>
+            <input type="text" placeholder="00000-000">
+        </div>
+    </div>
+
+    <!-- Telefone e e-mail corporativo -->
+    <div class="form-row">
+        <div style="flex:1;">
+            <label>Telefone Fixo*</label>
+            <input type="text" placeholder="+244 912 345 678" required>
+        </div>
+
+        <div style="flex:1;">
+            <label>E-mail Corporativo*</label>
+            <input type="email" placeholder="conta@empresa.com" required>
+        </div>
+    </div>
+
+    <!-- Site oficial -->
+    <div class="form-group">
+        <label>Site Oficial*</label>
+        <input type="url" placeholder="https://www.empresa.com" required>
+    </div>
+
+    <!-- Redes sociais -->
+    <div class="form-group">
+        <label>Redes Sociais</label>
+        <div class="form-row">
+
+            <div style="flex:1;">
+                <label>LinkedIn</label>
+                <input type="url">
+            </div>
+
+            <div style="flex:1;">
+                <label>Facebook</label>
+                <input type="url">
+            </div>
+
+            <div style="flex:1;">
+                <label>Instagram</label>
+                <input type="url">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Botões -->
+    <div class="buttons">
+        <button class="btn btn-secondary"type="button" disabled> <a href="empresa1.html">Anterior</a></button>
+        <button class="btn btn-primary"type="submit"> <a href="empresa3.html">Próximo</button>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

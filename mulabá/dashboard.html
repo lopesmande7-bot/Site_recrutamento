@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel do Usuário</title>
+</head>
+<body>
+
+<h1>Painel do Usuário</h1>
+
+<div id="caixaDados">
+  <h3>Carregando dados...</h3>
+</div>
+
+<script>
+  // Recupera dados do localStorage
+  const dados = JSON.parse(localStorage.getItem("dadosUsuario"));
+
+  const caixa = document.getElementById("caixaDados");
+
+  if(dados){
+    caixa.innerHTML = `
+      <p><strong>Nome:</strong> ${dados.nome}</p>
+      <p><strong>Email:</strong> ${dados.email}</p>
+      <p><strong>Cargo:</strong> ${dados.cargo}</p>
+    `;
+  } else {
+    caixa.innerHTML = "<p>Nenhum dado encontrado.</p>";
+  }
+</script>
+
+</body>
+</html>

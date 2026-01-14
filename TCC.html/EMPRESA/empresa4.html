@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+
+    <style>
+    body{
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #bedaff, #ffffff);
+    color: #111;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  /* Navbar flutuante */
+.navbar {
+  position: fixed;
+  top: 20px; /* distância da parte de cima */
+  left: 50%;
+  transform: translateX(-50%);  /* centraliza horizontalmente */
+  width: 90%; /* largura da barra */
+  background-color: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 17px;  /*  bordas arredondadas */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  margin-bottom: 20;
+}
+
+/* Links */
+.navbar a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: 0.3s;
+}
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.botao-entrar {
+  background-color: #d9d9d9;
+  color: #000000;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.botao-entrar:hover {
+background-color: #bedaff;
+transform: scale(1.05);
+}
+
+h1 {
+font-size: 38px;
+font-weight: 800;
+margin-bottom: 10px;
+text-align: center;
+}
+
+p {
+font-size: 17px;
+color: #555;
+text-align: center;
+}
+
+.caixa{
+background: #fff;
+width: 600px;
+padding: 35px;
+border-radius: 20px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+margin-top: 40px;
+margin-left: 50px;
+height: auto;
+align-items: center;
+}
+
+/*Para dar um espaçamento na navbar do conteúdo*/
+.caixa-principal h1{
+margin-top: 80px;
+}
+
+h2 {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 1.4em;
+margin-bottom: 3px;
+margin-top: 1px;
+}
+
+.caixa p{
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 1.0em;
+margin-bottom: 5px;
+
+}
+
+.caixa-interesse{
+border: 1px solid #ccc;
+border-radius: 10px;
+padding: 10px;
+height: auto;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-bottom: 15px;
+}
+
+.linha{
+display: flex;
+justify-content: space-between;
+}
+
+label{
+font-size: 0.95em;
+}
+
+input[type="text"], select{
+width: 100%;
+padding: 8px;
+border: 1px solid #ccc;
+border-radius: 6px;
+margin-top: 5px;
+margin-bottom: 12px;
+}
+
+input:focus, select:focus {
+  border-color: #16a34a;
+  outline: none;
+}
+
+.botoes{
+display: flex;
+justify-content: space-between;
+margin-top: 20px;
+}
+
+button{
+border: none;
+padding: 10px 25px;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 500;
+transition: all 0.3s ease;
+}
+
+.anterior{
+background: #f2f2f2;
+}
+
+.proximo{
+background: #0b0b2d;
+color: #fff;
+}
+
+
+.proximo:hover {
+  background: #16a34a;
+}
+
+.anterior:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+
+}
+
+
+
+
+</style>
+</head>
+<body>
+    <!-- barra de navegação -->
+ <nav class="navbar">
+  <div class="logo">LOGO</div>
+  <a href="#" class="botao-entrar">ENTRAR</a>
+</nav>
+
+<main class="caixa-principal">
+    <h1>Cadastro de Empresa</h1>
+    <p>Preencha seus dados para encontrar as melhores oportunidades</p>
+
+    <form class="caixa">
+    <h2>💼 Preferências Profissionais</h2>
+    <p>Configure suas preferências de recrutamento</p>
+    <br>
+
+    <b>Áreas em que costumar recrutar*</b><br>
+    <small>Selecione as áreas de interesse da sua empresa</small>
+
+
+    <div class="caixa-interesse">
+        <div class="linha">
+          <label><input type="checkbox"> Tecnologia da Informação</label>
+          <label><input type="checkbox"> Financeira</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Desenvolvimento Web</label>
+          <label><input type="checkbox"> Administrativa</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Saúde</label>
+          <label><input type="checkbox"> Jurídico</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Tecnologia da Informação</label>
+          <label><input type="checkbox"> Administrativo</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Saúde</label>
+          <label><input type="checkbox"> Jurídico</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Saúde</label>
+          <label><input type="checkbox"> Jurídico</label>
+        </div>
+        <div class="linha">
+          <label><input type="checkbox"> Saúde</label>
+          <label><input type="checkbox"> Jurídico</label>
+        </div>
+      </div>
+
+      <!--Segunda Parte-->
+      <br>
+      <b>Tipos de contrato oferecidos*</b><br>
+      <small>Selecione os tipos de contrato que sua empresa oferece</small>
+      <div class="caixa-interesse">
+        <div class="linha">
+        <label><input type="checkbox"> Efetivo</label>
+        <label><input type="checkbox"> Freelance</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox"> Estágio</label>
+        <label><input type="checkbox"> Temporário</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox">Terceirizado</label>
+        <label><input type="checkbox">PJ(Pessoa Jurídica)</label>
+        </div>
+        </div>
+
+        <!--Terceira Parte-->
+        <br>
+        <b>Tipos de Subsídios Oferecidos pela Empresa</b><br>
+    <small>Selecione os tipos de subsídios que a sua empresa oferece</small>
+
+    <div class="caixa-interesse">
+        <div class="linha">
+        <label><input type="checkbox"> Vale Transporte</label>
+        <label><input type="checkbox"> Vale Alimentação</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox"> Vale Refeiçaõ</label>
+        <label><input type="checkbox"> Plano de Saúde</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox">Plamo Odontólogico</label>
+        <label><input type="checkbox">Seguro de Vida</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox">Participação nos Lucros</label>
+        <label><input type="checkbox">Home Office</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox">Horário Flexível</label>
+        <label><input type="checkbox">Gympass</label>
+        </div>
+
+        <div class="linha">
+        <label><input type="checkbox">Auxílio Creche</label>
+        <label><input type="checkbox">Auxílio Educação</label>
+        </div>
+
+         <div class="linha">
+        <label><input type="checkbox">Day Off no Aniversário</label>
+        <label><input type="checkbox">Outros</label>
+        </div>
+        
+
+        </div>
+
+        <!---->
+    <label><b>Faixa Salarial Média*</b></label>
+    <input type="text" placeholder="Ex: 150.000.00AO-200.000.00AO">
+
+
+    <!---->
+    <div class="botoes">
+        <button class="anterior">Anterior</button>
+        <button class="proximo">Próximo</button>
+      </div>
+
+</form>
+</main>
+</body>
+</html>
